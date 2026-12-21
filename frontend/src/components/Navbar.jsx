@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import '../styles/Navbar.css';
 
@@ -7,12 +7,27 @@ function Navbar({ personal, navLinks, activeSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 18);
+    let rafId = null;
+    const updateScroll = () => {
+      rafId = null;
+      const scrolled = window.scrollY > 18;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
     };
-    handleScroll();
+
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -25,9 +40,9 @@ function Navbar({ personal, navLinks, activeSection }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const handleLinkClick = () => {
+  const handleLinkClick = useCallback(() => {
     setMobileOpen(false);
-  };
+  }, []);
 
   return (
     <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
@@ -113,4 +128,4 @@ function Navbar({ personal, navLinks, activeSection }) {
   );
 }
 
-export default Navbar;
+export default memo(Navbar);

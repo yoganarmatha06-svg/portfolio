@@ -1,11 +1,12 @@
-import { Code2, GraduationCap, Lightbulb, TrendingUp } from 'lucide-react';
+import { memo } from 'react';
+import { Code2, GraduationCap, Smartphone, Workflow } from 'lucide-react';
 import '../styles/About.css';
 
-const PILLAR_ICONS = {
+const HIGHLIGHT_ICONS = {
   GraduationCap,
   Code2,
-  Lightbulb,
-  TrendingUp,
+  Smartphone,
+  Workflow,
 };
 
 function About({ about }) {
@@ -17,36 +18,35 @@ function About({ about }) {
           <h2 className="section-title">{about.heading}</h2>
         </div>
 
-        <div className="about__layout">
-          <article className="glass-card about__story reveal">
+        <div className="about__grid">
+          <article className="glass-card about__card reveal">
             <p className="about__lead">{about.summary}</p>
-            <p className="about__body">{about.secondarySummary}</p>
 
-            <div className="about__meta">
-              <span className="about__meta-pill">
-                <GraduationCap size={16} aria-hidden="true" />
-                <span>MCA • Kalasalingam University</span>
-              </span>
-              <span className="about__meta-pill">
-                <Code2 size={16} aria-hidden="true" />
-                <span>Web Dev &amp; Data Analytics</span>
-              </span>
-            </div>
+            <ul className="about__highlights">
+              {about.highlights.map((item) => {
+                const Icon = HIGHLIGHT_ICONS[item.iconName] || Code2;
+                return (
+                  <li key={item.id} className="about__highlight-pill">
+                    <Icon size={16} aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </article>
 
-          <div className="about__pillars">
-            {about.pillars.map((pillar) => {
-              const Icon = PILLAR_ICONS[pillar.iconName] || Code2;
-              return (
-                <article key={pillar.id} className="glass-card about__pillar reveal">
-                  <div className="about__pillar-icon" aria-hidden="true">
-                    <Icon size={21} />
-                  </div>
-                  <h3 className="about__pillar-title">{pillar.title}</h3>
-                  <p className="about__pillar-desc">{pillar.description}</p>
-                </article>
-              );
-            })}
+          <div className="about__media reveal">
+            <div className="about__image-wrap">
+              <img
+                src={about.image}
+                alt="Full Stack Web and Mobile App Development"
+                className="about__image"
+                width="761"
+                height="748"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -54,4 +54,4 @@ function About({ about }) {
   );
 }
 
-export default About;
+export default memo(About);

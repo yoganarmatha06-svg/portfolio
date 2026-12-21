@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Check, ExternalLink, Github } from 'lucide-react';
 import '../styles/Projects.css';
 
@@ -19,7 +20,10 @@ function Projects({ projects }) {
                   src={project.image}
                   alt={`${project.title} preview`}
                   className="project-card__image"
+                  width="896"
+                  height="504"
                   loading="lazy"
+                  decoding="async"
                 />
                 <span className="project-card__category">{project.category}</span>
               </div>
@@ -74,4 +78,4 @@ function Projects({ projects }) {
   );
 }
 
-export default Projects;
+export default memo(Projects);

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import '../styles/Footer.css';
 
@@ -74,4 +75,4 @@ function Footer({ personal, navLinks, footer }) {
   );
 }
 
-export default Footer;
+export default memo(Footer);

@@ -46,7 +46,7 @@
 
 .footer__tagline {
   font-size: 0.9rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .footer__nav {
@@ -63,7 +63,7 @@
 }
 
 .footer__link:hover {
-  color: var(--accent-hover);
+  color: var(--accent);
 }
 
 .footer__socials {
@@ -86,14 +86,16 @@
     transform var(--transition-fast),
     border-color var(--transition-fast),
     color var(--transition-fast),
-    background-color var(--transition-fast);
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .footer__social-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-hover);
-  color: var(--accent-hover);
+  border-color: var(--accent);
+  color: var(--accent);
   background: var(--accent-soft);
+  box-shadow: 0 0 16px -4px var(--accent-glow);
 }
 
 .footer__bottom {
@@ -107,7 +109,7 @@
 
 .footer__copy {
   font-size: 0.86rem;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .footer__top-btn {
@@ -131,8 +133,8 @@
 
 .footer__top-btn:hover {
   transform: translateY(-2px);
-  border-color: var(--accent-hover);
-  color: var(--accent-hover);
+  border-color: var(--accent);
+  color: var(--accent);
   background: var(--accent-soft);
 }
 

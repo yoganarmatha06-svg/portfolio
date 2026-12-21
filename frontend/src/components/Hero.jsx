@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowRight, Download, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
 import '../styles/Hero.css';
 
@@ -14,7 +15,9 @@ function Hero({ personal }) {
           <p className="hero__greeting">{personal.greeting}</p>
           <h1 className="hero__name">{personal.name}</h1>
           <h2 className="hero__title">{personal.title}</h2>
-          <p className="hero__intro">{personal.heroIntro}</p>
+          <p className="hero__intro" style={{ whiteSpace: 'pre-line' }}>
+            {personal.heroIntro}
+          </p>
 
           <div className="hero__actions">
             <a href="#projects" className="btn btn-primary">
@@ -72,11 +75,15 @@ function Hero({ personal }) {
                 src={personal.profileImage}
                 alt={`${personal.name} portrait`}
                 className="hero__image"
+                width="680"
+                height="680"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
             <div className="hero__badge">
               <Sparkles size={14} className="hero__badge-icon" aria-hidden="true" />
-              <span>MCA • React &amp; Data Analytics</span>
+              <span>Full Stack • Mobile Apps</span>
             </div>
           </div>
         </div>
@@ -85,4 +92,4 @@ function Hero({ personal }) {
   );
 }
 
-export default Hero;
+export default memo(Hero);

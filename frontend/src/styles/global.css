@@ -1,25 +1,26 @@
 :root {
-  /* Color Palette: Black + Champagne Gold */
-  --bg-primary: #101010;
-  --bg-secondary: #252525;
-  --bg-card: #1b1b1b;
-  --bg-surface: rgba(27, 27, 27, 0.86);
-  --bg-surface-strong: rgba(27, 27, 27, 0.96);
-  --accent: #d6b36a;
-  --accent-hover: #e8c77e;
-  --accent-soft: rgba(214, 179, 106, 0.13);
-  --accent-glow: rgba(214, 179, 106, 0.26);
+  /* Color Palette: Dark Teal + Neon Turquoise */
+  --bg-primary: #071820;
+  --bg-secondary: #0d292c;
+  --bg-card: #103638;
+  --bg-surface: rgba(16, 54, 56, 0.86);
+  --bg-surface-strong: rgba(16, 54, 56, 0.96);
+  --accent: #00e6d0;
+  --accent-secondary: #087c78;
+  --accent-hover: #29f0dc;
+  --accent-soft: rgba(0, 230, 208, 0.12);
+  --accent-glow: rgba(0, 230, 208, 0.22);
 
-  --text-primary: #f5f1e8;
-  --text-secondary: #b8b2a7;
-  --text-muted: #8b8479;
-  --text-on-gold: #101010;
+  --text-primary: #ffffff;
+  --text-secondary: #b8d2d0;
+  --text-muted: #84a8a5;
+  --text-on-accent: #071820;
 
-  --border-subtle: #39332a;
-  --border-accent: rgba(214, 179, 106, 0.48);
+  --border-subtle: rgba(0, 230, 208, 0.2);
+  --border-accent: rgba(0, 230, 208, 0.5);
 
-  --success: #d6b36a;
-  --error: #e57373;
+  --success: #00e6d0;
+  --error: #f87171;
 
   /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -36,8 +37,8 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.72);
-  --shadow-glow: 0 0 36px rgba(214, 179, 106, 0.18);
+  --shadow-card: 0 12px 32px -12px rgba(2, 10, 14, 0.72);
+  --shadow-glow: 0 0 32px rgba(0, 230, 208, 0.18);
 
   /* Transitions */
   --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -67,8 +68,8 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-primary);
   background-image:
-    radial-gradient(circle at 15% 8%, rgba(214, 179, 106, 0.06) 0%, transparent 42%),
-    radial-gradient(circle at 85% 32%, rgba(214, 179, 106, 0.04) 0%, transparent 38%);
+    radial-gradient(circle at 15% 8%, rgba(0, 230, 208, 0.08) 0%, transparent 42%),
+    radial-gradient(circle at 85% 32%, rgba(8, 124, 120, 0.12) 0%, transparent 40%);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -115,6 +116,11 @@ ul {
   position: relative;
 }
 
+.section:not(#home) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
 .section-header {
   max-width: 660px;
   margin-bottom: 48px;
@@ -157,17 +163,15 @@ ul {
   line-height: 1.7;
 }
 
-/* Glassmorphism Card Utility */
+/* Card Surface Utility */
 .glass-card {
   background: linear-gradient(
     145deg,
-    rgba(27, 27, 27, 0.94),
-    rgba(20, 20, 20, 0.88)
+    rgba(16, 54, 56, 0.95),
+    rgba(13, 41, 44, 0.92)
   );
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--shadow-card);
   transition:
     transform var(--transition-base),
@@ -179,8 +183,8 @@ ul {
   transform: translateY(-4px);
   border-color: var(--border-accent);
   box-shadow:
-    0 18px 40px -14px rgba(0, 0, 0, 0.85),
-    0 0 24px -8px var(--accent-glow);
+    0 18px 40px -14px rgba(2, 10, 14, 0.85),
+    0 0 24px -6px var(--accent-glow);
 }
 
 /* Buttons */
@@ -210,16 +214,16 @@ ul {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 100%);
-  color: var(--text-on-gold);
-  box-shadow: 0 8px 24px -8px rgba(214, 179, 106, 0.45);
+  background: linear-gradient(135deg, var(--accent) 0%, #0cc9b7 100%);
+  color: var(--text-on-accent);
+  box-shadow: 0 8px 24px -8px rgba(0, 230, 208, 0.45);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #f1d494 0%, var(--accent-hover) 100%);
-  color: var(--text-on-gold);
+  background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 100%);
+  color: var(--text-on-accent);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -8px rgba(232, 199, 126, 0.6);
+  box-shadow: 0 12px 28px -6px rgba(0, 230, 208, 0.6);
 }
 
 .btn-secondary {
@@ -229,10 +233,11 @@ ul {
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent-hover);
+  border-color: var(--accent);
   background: var(--bg-secondary);
-  color: var(--accent-hover);
+  color: var(--accent);
   transform: translateY(-2px);
+  box-shadow: 0 8px 22px -10px var(--accent-glow);
 }
 
 .btn-sm {

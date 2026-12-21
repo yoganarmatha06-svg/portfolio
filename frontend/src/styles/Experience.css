@@ -18,8 +18,8 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(214, 179, 106, 0.2), rgba(214, 179, 106, 0.06));
-  border: 1px solid rgba(214, 179, 106, 0.34);
+  background: linear-gradient(135deg, rgba(0, 230, 208, 0.18), rgba(8, 124, 120, 0.16));
+  border: 1px solid var(--border-subtle);
   color: var(--accent);
 }
 

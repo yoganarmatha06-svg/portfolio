@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { CheckCircle2, Github, Linkedin, Mail, Send } from 'lucide-react';
 import '../styles/Contact.css';
 
@@ -247,4 +247,4 @@ function Contact({ contact, personal }) {
   );
 }
 
-export default Contact;
+export default memo(Contact);

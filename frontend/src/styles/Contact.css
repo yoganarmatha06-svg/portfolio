@@ -1,3 +1,7 @@
+#contact {
+  background-color: var(--bg-secondary);
+}
+
 .contact__layout {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
@@ -17,7 +21,7 @@
   font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--text-primary);
   margin-bottom: 10px;
 }
 
@@ -49,8 +53,8 @@
 
 .contact__channel:hover {
   transform: translateX(4px);
-  border-color: var(--accent-hover);
-  background: rgba(214, 179, 106, 0.08);
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .contact__channel-icon {
@@ -137,7 +141,7 @@
 .contact__textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(214, 179, 106, 0.2);
+  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 .contact__input--error {
@@ -162,7 +166,7 @@
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
   border: 1px solid var(--border-accent);
-  color: var(--accent-hover);
+  color: var(--accent);
   font-size: 0.88rem;
 }
 

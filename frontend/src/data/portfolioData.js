@@ -5,14 +5,14 @@ export const portfolioData = {
   personal: {
     initials: 'YN',
     name: '[YOUR NAME]',
-    title: 'React Developer | Aspiring Data Analyst',
+    title: 'Full Stack Developer | Mobile App Developer',
     greeting: "Hello, I'm",
     heroIntro:
-      'MCA graduate from Kalasalingam University crafting responsive React interfaces and exploring data-driven insights with Python and SQL.',
+      "Hi, I'm a Full Stack Developer and Mobile App Developer passionate about building modern, responsive, and user-friendly digital applications.\n\nI specialize in developing end-to-end web applications and cross-platform mobile apps with seamless functionality, attractive UI, and reliable performance.",
     email: 'your.email@example.com',
     location: 'India',
-    availability: 'Open to Frontend & Data Analyst Roles',
-    profileImage: '/images/profile.jpg',
+    availability: 'Open to Full Stack & Mobile App Roles',
+    profileImage: '/images/profile.webp',
     resumeUrl: '/resume.pdf',
     resumeFileName: 'Resume.pdf',
     social: {
@@ -32,40 +32,15 @@ export const portfolioData = {
 
   about: {
     eyebrow: 'About Me',
-    heading: 'Bridging Clean UI Engineering with Analytical Thinking',
+    heading: 'Crafting Modern Web & Mobile Products',
+    image: '/images/about-dev.webp',
     summary:
-      'I have completed my MCA from Kalasalingam University. I am passionate about technology, web development and data analytics. I enjoy building modern, user-friendly applications and continuously improving my technical skills.',
-    secondarySummary:
-      'Whether designing modular React components or analyzing structured datasets to uncover actionable patterns, I focus on clarity, maintainability, and solving real-world problems.',
-    pillars: [
-      {
-        id: 'education',
-        title: 'Education Foundation',
-        description:
-          'Completed Master of Computer Applications (MCA) at Kalasalingam University with strong grounding in software engineering and databases.',
-        iconName: 'GraduationCap',
-      },
-      {
-        id: 'interests',
-        title: 'Technical Interests',
-        description:
-          'Focused on modern React.js frontend architecture, cross-platform Flutter interfaces, and Python-based data analytics workflows.',
-        iconName: 'Code2',
-      },
-      {
-        id: 'problem-solving',
-        title: 'Problem-Solving Mindset',
-        description:
-          'Break down complex requirements into clean, testable components and structured queries with attention to edge cases.',
-        iconName: 'Lightbulb',
-      },
-      {
-        id: 'learning',
-        title: 'Continuous Learning',
-        description:
-          'Actively sharpening skills across modern JavaScript, SQL analytics, machine learning fundamentals, and UI/UX craft.',
-        iconName: 'TrendingUp',
-      },
+      'I completed my MCA from Kalasalingam University and specialize in Full Stack Web and Mobile App development. I enjoy building responsive, user-friendly applications with clean architecture, modern UI, and reliable performance.',
+    highlights: [
+      { id: 'mca', label: 'MCA • Kalasalingam University', iconName: 'GraduationCap' },
+      { id: 'fullstack', label: 'Full Stack Web Apps', iconName: 'Code2' },
+      { id: 'mobile', label: 'Mobile App Development', iconName: 'Smartphone' },
+      { id: 'automation', label: 'Automation & Databases', iconName: 'Workflow' },
     ],
   },
 
@@ -73,19 +48,44 @@ export const portfolioData = {
     eyebrow: 'Technical Stack',
     heading: 'Skills & Technologies',
     subtitle:
-      'Technologies I work with across frontend interfaces, backend services, relational databases, and workflow automation.',
-    items: [
-      { name: 'HTML5', role: 'Frontend', iconKey: 'html5', brandColor: '#E34F26' },
-      { name: 'CSS3', role: 'Frontend', iconKey: 'css3', brandColor: '#2965F1' },
-      { name: 'JavaScript', role: 'Frontend', iconKey: 'javascript', brandColor: '#F7DF1E' },
-      { name: 'React.js', role: 'Frontend', iconKey: 'react', brandColor: '#61DAFB' },
-      { name: 'Flutter', role: 'Frontend', iconKey: 'flutter', brandColor: '#45D1FD' },
-      { name: 'Node.js', role: 'Backend', iconKey: 'nodejs', brandColor: '#5FA04E' },
-      { name: 'Express.js', role: 'Backend', iconKey: 'express', brandColor: '#F5F1E8' },
-      { name: 'Next.js', role: 'Backend', iconKey: 'nextjs', brandColor: '#F5F1E8' },
-      { name: 'PostgreSQL', role: 'Database', iconKey: 'postgresql', brandColor: '#4E86E4' },
-      { name: 'n8n', role: 'Automation', iconKey: 'n8n', brandColor: '#EA4B71' },
-      { name: 'HubSpot', role: 'CRM', iconKey: 'hubspot', brandColor: '#FF7A59' },
+      'Organized across frontend interfaces, backend services, databases, and workflow automation.',
+    categories: [
+      {
+        id: 'frontend',
+        title: 'Frontend',
+        items: [
+          { name: 'React', iconKey: 'react', brandColor: '#61DAFB' },
+          { name: 'Flutter', iconKey: 'flutter', brandColor: '#45D1FD' },
+          { name: 'HTML', iconKey: 'html', brandColor: '#E34F26' },
+          { name: 'CSS', iconKey: 'css', brandColor: '#2965F1' },
+          { name: 'JavaScript', iconKey: 'javascript', brandColor: '#F7DF1E' },
+        ],
+      },
+      {
+        id: 'backend',
+        title: 'Backend',
+        items: [
+          { name: 'Node.js', iconKey: 'nodejs', brandColor: '#5FA04E' },
+          { name: 'Next.js', iconKey: 'nextjs', brandColor: '#FFFFFF' },
+          { name: 'Express.js', iconKey: 'express', brandColor: '#FFFFFF' },
+        ],
+      },
+      {
+        id: 'database',
+        title: 'Database',
+        items: [
+          { name: 'MongoDB', iconKey: 'mongodb', brandColor: '#47A248' },
+          { name: 'PostgreSQL', iconKey: 'postgresql', brandColor: '#4E86E4' },
+        ],
+      },
+      {
+        id: 'automation',
+        title: 'Automation',
+        items: [
+          { name: 'n8n', iconKey: 'n8n', brandColor: '#EA4B71' },
+          { name: 'HubSpot', iconKey: 'hubspot', brandColor: '#FF7A59' },
+        ],
+      },
     ],
   },
 
@@ -99,7 +99,7 @@ export const portfolioData = {
         id: 'food-delivery',
         title: 'Food Delivery Application',
         category: 'Mobile App Development',
-        image: '/images/project-food.jpg',
+        image: '/images/project-food.webp',
         description:
           'Single-restaurant food ordering application built with a clean Flutter frontend, featuring categorized menus, product management, customer login with OTP authentication, and planned PostgreSQL database integration.',
         highlights: [
@@ -116,7 +116,7 @@ export const portfolioData = {
         id: 'crop-disease',
         title: 'Crop Disease Detection',
         category: 'Machine Learning & Vision',
-        image: '/images/project-crop.jpg',
+        image: '/images/project-crop.webp',
         description:
           'Deep learning solution using Python, Convolutional Neural Networks (CNN), and image processing to identify plant leaf diseases and provide actionable fertilizer recommendations.',
         highlights: [
@@ -132,7 +132,7 @@ export const portfolioData = {
         id: 'analytics-dashboard',
         title: 'Interactive Data Insights Dashboard (Placeholder)',
         category: 'React & Data Analytics',
-        image: '/images/project-analytics.jpg',
+        image: '/images/project-analytics.webp',
         description:
           'Editable placeholder project showcasing a responsive React.js analytics dashboard designed to visualize KPIs, category trends, and structured CSV/JSON datasets with clean filtering.',
         highlights: [

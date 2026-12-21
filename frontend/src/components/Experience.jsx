@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { BarChart3, Blocks, Cpu, Layout, Smartphone } from 'lucide-react';
 import '../styles/Experience.css';
 
@@ -38,4 +39,4 @@ function Experience({ experience }) {
   );
 }
 
-export default Experience;
+export default memo(Experience);
